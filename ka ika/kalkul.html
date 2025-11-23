@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Umum</title>
+    <link rel="stylesheet" href="kalku.css">
+</head>
+<body>
+
+<div class="kalkulator">
+    <input type="text" id="display" value="0" placeholder="Assyafa yang kerja yuhuuuuuuu" disabled>
+
+    <div class="tombol-grid">
+        <button class="tombol-clear" onclick="clearDisplay()">AC</button>
+        <button class="tombol-operator" onclick="inputOperator('/')">/</button>
+        <button class="tombol-operator" onclick="inputOperator('*')">x</button>
+        <button class="tombol-operator" onclick="inputOperator('-')">-</button>
+        
+        <button class="tombol-angka" onclick="inputAngka('7')">7</button>
+        <button class="tombol-angka" onclick="inputAngka('8')">8</button>
+        <button class="tombol-angka" onclick="inputAngka('9')">9</button>
+        <button class="tombol-operator" onclick="inputOperator('+')">+</button>
+
+        <button class="tombol-angka" onclick="inputAngka('4')">4</button>
+        <button class="tombol-angka" onclick="inputAngka('5')">5</button>
+        <button class="tombol-angka" onclick="inputAngka('6')">6</button>
+        
+        <button class="tombol-angka" onclick="inputAngka('1')">1</button>
+        <button class="tombol-angka" onclick="inputAngka('2')">2</button>
+        <button class="tombol-angka" onclick="inputAngka('3')">3</button>
+        
+        <button class="tombol-angka zero" onclick="inputAngka('0')">0</button>
+        <button class="tombol-titik" onclick="inputAngka('.')">.</button>
+        <button class="tombol-sama-dengan" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    // Variabel global untuk menyimpan status kalkulator
+    let currentDisplay = '0';
+    let firstOperand = null;
+    let operator = null;
+    let waitForSecondOperand = false; // Menandakan apakah input selanjutnya adalah angka kedua
+
+    const displayElement = document.getElementById('display');
+
+    // Fungsi untuk memperbarui tampilan
+    function updateDisplay() {
+        displayElement.value = currentDisplay;
+    }
+
+    // Fungsi untuk menginput angka (0-9 dan titik desimal)
+    function inputAngka(digit) {
+        if (waitForSecondOperand === true) {
+            currentDisplay = digit;
+            waitForSecondOperand = false;
+        } else {
+            // Jika tampilan saat ini '0', ganti dengan digit baru, jika tidak tambahkan di belakang
+            if (currentDisplay === '0') {
+                currentDisplay = digit;
+            } else if (digit === '.' && currentDisplay.includes('.')) {
+                // Jangan lakukan apa-apa jika titik desimal sudah ada
+                return;
+            } else {
+                currentDisplay = currentDisplay + digit;
+            }
+        }
+        updateDisplay();
+    }
+
+    // Fungsi untuk menginput operator (+, -, *, /)
+    function inputOperator(nextOperator) {
+        const inputValue = parseFloat(currentDisplay);
+
+        if (operator && waitForSecondOperand) {
+            // Jika operator baru ditekan sebelum angka kedua, ganti operator
+            operator = nextOperator;
+            return;
+        }
+
+        if (firstOperand === null) {
+            // Simpan angka pertama
+            firstOperand = inputValue;
+        } else if (operator) {
+            // Jika sudah ada angka pertama dan operator, hitung hasil sebelum menyimpan operator baru
+            const result = performCalculation[operator](firstOperand, inputValue);
+            currentDisplay = String(result);
+            firstOperand = result;
+        }
+
+        // Siapkan untuk angka kedua dan simpan operator yang baru
+        waitForSecondOperand = true;
+        operator = nextOperator;
+        updateDisplay();
+    }
+
+    // Objek yang menyimpan fungsi perhitungan
+    const performCalculation = {
+        '/': (firstOperand, secondOperand) => firstOperand / secondOperand,
+        '*': (firstOperand, secondOperand) => firstOperand * secondOperand,
+        '+': (firstOperand, secondOperand) => firstOperand + secondOperand,
+        '-': (firstOperand, secondOperand) => firstOperand - secondOperand
+    };
+
+    // Fungsi untuk menghitung hasil saat tombol '=' ditekan
+    function calculate() {
+        if (!operator || waitForSecondOperand) {
+            // Lakukan apa-apa jika belum ada operator atau sudah selesai hitung
+            return;
+        }
+
+        const secondOperand = parseFloat(currentDisplay);
+        const result = performCalculation[operator](firstOperand, secondOperand);
+        
+        currentDisplay = String(result);
+        firstOperand = null; // Reset angka pertama
+        operator = null; // Reset operator
+        waitForSecondOperand = false; // Siap untuk input baru
+
+        updateDisplay();
+    }
+
+    // Fungsi untuk tombol AC (All Clear/Reset)
+    function clearDisplay() {
+        currentDisplay = '0';
+        firstOperand = null;
+        operator = null;
+        waitForSecondOperand = false;
+        updateDisplay();
+    }
+
+    // Inisialisasi tampilan awal
+    updateDisplay();
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas 2: Bilangan Ganjil (Interaktif)</title>
+    <link rel="stylesheet" href="bil.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Daftar Bilangan Ganjil &mdash; Kecuali Kelipatan 5</h2>
+    
+    <div class="input-group">
+        <input type="number" id="batasAtas" min="1" placeholder="Masukkan Batas Atas (Contoh: 20)">
+        <button onclick="tampilkanBilanganGanjil()">🔍 Cari Bilangan</button>
+    </div>
+
+    <div id="hasilOutput">
+        <p>Hasil akan ditampilkan di sini:</p>
+        <div id="hasilList" class="hasil-list"></div>
+    </div>
+</div>
+
+<script>
+    function tampilkanBilanganGanjil() {
+        let batasAtas = parseInt(document.getElementById('batasAtas').value);
+        let hasil = [];
+
+        if (isNaN(batasAtas) || batasAtas <= 0) {
+            document.getElementById('hasilList').innerHTML = "⚠️ Mohon masukkan angka batas atas yang valid dan positif.";
+            document.getElementById('hasilOutput').style.backgroundColor = "#ffcdd2";
+            return;
+        }
+
+        // Reset style
+        document.getElementById('hasilOutput').style.backgroundColor = "#e3f2fd";
+
+        // Loop untuk mencari bilangan ganjil yang bukan kelipatan 5
+        for (let i = 1; i <= batasAtas; i++) {
+            // Cek Ganjil: i % 2 !== 0
+            // Cek Bukan Kelipatan 5: i % 5 !== 0
+            if (i % 2 !== 0 && i % 5 !== 0) {
+                hasil.push(i);
+            }
+        }
+
+        // Tampilkan hasilnya
+        let outputHTML = "✅ Ditemukan <b>" + hasil.length + "</b> bilangan ganjil (bukan kelipatan 5) hingga batas " + batasAtas + ".<br><br>";
+        outputHTML += "<b>Daftar Bilangan:</b> " + hasil.join(', ');
+        
+        document.getElementById('hasilList').innerHTML = outputHTML;
+    }
+</script>
+
+</body>
+</html>

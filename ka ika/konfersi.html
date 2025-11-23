@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas 1: Konversi Nilai (Modern)</title>
+    <link rel="stylesheet" href="konfersi.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Konversi Nilai Angka ke Huruf</h2>
+    
+    <p>Masukkan Nilai Angka (0-100):</p>
+    <input type="number" id="nilaiAngka" min="0" max="100" placeholder="Assyafa Yang buat nih | ka ika pemalas">
+    <button onclick="konversiNilai()">✨ Dapatkan Nilai Huruf</button>
+    
+    <div id="hasilBox">
+        Hasil Konversi: <span id="nilaiHuruf">-</span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rentang Angka</th>
+                <th>Nilai Huruf</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>91 - 100</td><td>A</td></tr>
+            <tr><td>76 - 90</td><td>AB</td></tr>
+            <tr><td>61 - 75</td><td>B</td></tr>
+            <tr><td>41 - 60</td><td>C</td></tr>
+            <tr><td>0 - 40</td><td>D</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function konversiNilai() {
+        let angka = parseInt(document.getElementById('nilaiAngka').value);
+        let nilaiHuruf;
+
+        if (isNaN(angka) || angka < 0 || angka > 100) {
+            alert("⚠️ Mohon masukkan angka yang valid antara 0 hingga 100.");
+            document.getElementById('nilaiHuruf').textContent = "Eror";
+            document.getElementById('nilaiHuruf').style.color = "#c62828";
+            return;
+        }
+
+        // Logika Konversi
+        if (angka >= 91) {
+            nilaiHuruf = "A";
+        } else if (angka >= 76) {
+            nilaiHuruf = "AB";
+        } else if (angka >= 61) {
+            nilaiHuruf = "B";
+        } else if (angka >= 41) {
+            nilaiHuruf = "C";
+        } else {
+            nilaiHuruf = "D";
+        }
+
+        document.getElementById('nilaiHuruf').textContent = nilaiHuruf;
+        
+        // Ganti warna berdasarkan nilai untuk feedback visual
+        let colorMap = { 'A': '#2e7d32', 'AB': '#558b2f', 'B': '#1565c0', 'C': '#ffb300', 'D': '#c62828' };
+        document.getElementById('nilaiHuruf').style.color = colorMap[nilaiHuruf];
+    }
+</script>
+
+</body>
+</html>
